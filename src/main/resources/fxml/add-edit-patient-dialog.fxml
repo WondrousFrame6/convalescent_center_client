@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.RowConstraints?>
+
+<?import javafx.scene.control.ChoiceBox?>
+<BorderPane prefHeight="364.0" prefWidth="391.0" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.wondrousframe6.convalescent_center_client.controller.AddEditPatientDialogController">
+    <center>
+        <GridPane hgap="10" prefHeight="305.0" prefWidth="391.0" vgap="10" BorderPane.alignment="CENTER">
+            <padding>
+                <Insets bottom="20" left="20" right="20" top="20" />
+            </padding>
+            <Label text="Имя:" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+            <TextField fx:id="firstNameField" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+
+            <Label text="Фамилия:" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+            <TextField fx:id="secondNameField" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+
+            <Label text="Отчество:" GridPane.columnIndex="0" GridPane.rowIndex="2" />
+            <TextField fx:id="middleNameField" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+
+            <Label text="Дата рождения:" GridPane.columnIndex="0" GridPane.rowIndex="3" />
+            <DatePicker fx:id="dateOfBirthPicker" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+
+            <Label text="Пол (М/Ж):" GridPane.columnIndex="0" GridPane.rowIndex="4" />
+            <ChoiceBox fx:id="genderChoiceBox" GridPane.columnIndex="1" GridPane.rowIndex="4" />
+
+            <Label text="СНИЛС:" GridPane.columnIndex="0" GridPane.rowIndex="5" />
+            <TextField fx:id="snilsField" GridPane.columnIndex="1" GridPane.rowIndex="5" />
+
+            <Label text="Телефон:" GridPane.columnIndex="0" GridPane.rowIndex="6" />
+            <TextField fx:id="phoneField" GridPane.columnIndex="1" GridPane.rowIndex="6" />
+
+            <Label text="Email:" GridPane.columnIndex="0" GridPane.rowIndex="7" />
+            <TextField fx:id="emailField" GridPane.columnIndex="1" GridPane.rowIndex="7" />
+         <columnConstraints>
+            <ColumnConstraints />
+            <ColumnConstraints />
+         </columnConstraints>
+         <rowConstraints>
+            <RowConstraints />
+            <RowConstraints />
+            <RowConstraints />
+            <RowConstraints />
+            <RowConstraints />
+            <RowConstraints />
+            <RowConstraints />
+            <RowConstraints />
+         </rowConstraints>
+
+        </GridPane>
+    </center>
+    <bottom>
+        <HBox alignment="CENTER" prefHeight="63.0" prefWidth="391.0" spacing="10" BorderPane.alignment="CENTER">
+            <Button onAction="#handleSave" text="Сохранить" />
+            <Button onAction="#handleCancel" text="Отмена" />
+        </HBox>
+    </bottom>
+</BorderPane>

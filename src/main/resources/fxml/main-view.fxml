@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/11.0.1" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.wondrousframe6.convalescent_center_client.controller.MainViewController">
+    <top>
+        <MenuBar>
+            <menus>
+                <Menu text="Файл">
+                    <MenuItem text="Выход" onAction="#handleLogout"/>
+                </Menu>
+                <Menu text="Справка">
+                    <MenuItem text="Об авторе" onAction="#handleAbout" />
+                </Menu>
+                <!-- Меню "Статистика" -->
+                <Menu text="Статистика">
+                    <MenuItem text="Распределение по полу" onAction="#handleShowGenderDistribution" />
+                    <MenuItem text="Средняя длительность курса" onAction="#handleShowAverageDuration" />
+                </Menu>
+            </menus>
+        </MenuBar>
+    </top>
+    <center>
+        <!-- VBox для размещения фильтров, сортировки и таблицы -->
+        <VBox spacing="10" alignment="TOP_CENTER">
+            <padding>
+                <Insets top="20" right="20" bottom="20" left="20"/>
+            </padding>
+
+            <!-- Панель фильтрации -->
+            <HBox spacing="10" alignment="CENTER_LEFT">
+                <Label text="Фамилия:"/>
+                <TextField fx:id="searchSecondNameField" prefWidth="150"/>
+
+                <Label text="Пол:"/>
+                <ChoiceBox fx:id="searchGenderChoiceBox" prefWidth="80"/>
+
+                <Label text="Дата рождения от:"/>
+                <DatePicker fx:id="searchDateOfBirthFromPicker"/>
+
+                <Label text="до:"/>
+                <DatePicker fx:id="searchDateOfBirthToPicker"/>
+
+                <Button text="Найти" onAction="#handleSearch"/>
+                <Button text="Сброс" onAction="#handleReset"/>
+            </HBox>
+
+            <!-- Панель сортировки -->
+            <HBox spacing="10" alignment="CENTER_LEFT">
+                <Label text="Сортировать по:"/>
+                <ChoiceBox fx:id="sortByChoiceBox" prefWidth="150"/>
+
+                <Label text="Направление:"/>
+                <ChoiceBox fx:id="sortOrderChoiceBox" prefWidth="120"/>
+
+                <Button text="Сортировать" onAction="#handleSort"/>
+            </HBox>
+
+            <!-- Таблица пациентов -->
+            <TableView fx:id="patientTable" VBox.vgrow="ALWAYS">
+                <columns>
+                    <TableColumn fx:id="idColumn" text="ID" prefWidth="100"/>
+                    <TableColumn fx:id="firstNameColumn" text="Имя" prefWidth="150"/>
+                    <TableColumn fx:id="lastNameColumn" text="Фамилия" prefWidth="150"/>
+                    <TableColumn fx:id="middleNameColumn" text="Отчество" prefWidth="150"/>
+                    <TableColumn fx:id="dateOfBirthColumn" text="Дата рождения" prefWidth="150"/>
+                    <TableColumn fx:id="genderColumn" text="Пол" prefWidth="100"/>
+                    <TableColumn fx:id="SnilsColumn" text="СНИЛС" prefWidth="100"/>
+                    <TableColumn fx:id="PhoneColumn" text="Телефон" prefWidth="100"/>
+                    <TableColumn fx:id="EmailColumn" text="Email" prefWidth="100"/>
+                </columns>
+            </TableView>
+        </VBox>
+    </center>
+    <bottom>
+        <HBox spacing="10" alignment="CENTER">
+            <Button fx:id="addButton" text="Добавить" onAction="#handleAddPatient" />
+            <Button fx:id="editButton" text="Редактировать" onAction="#handleEditPatient" />
+            <Button fx:id="deleteButton" text="Удалить" onAction="#handleDeletePatient" /> <!-- fx:id для скрытия кнопки -->
+        </HBox>
+    </bottom>
+</BorderPane>
